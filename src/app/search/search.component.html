@@ -1,0 +1,55 @@
+<ActionBar title="Catálogo y Búsqueda"></ActionBar>
+
+<GridLayout rows="auto, *" class="p-10">
+  <StackLayout row="0" class="m-b-10">
+    <TextField
+      hint="Buscar por nombre o categoría (mín. 4 letras)..."
+      [(ngModel)]="textoBusqueda"
+      #busquedaCtrl="ngModel"
+      [appMinLengthCustom]="4"
+      class="p-10"
+      style="border-width: 1; border-color: #94a3b8; border-radius: 6;">
+    </TextField>
+
+    <Label
+      *ngIf="busquedaCtrl.errors?.['minLengthCustom']"
+      text="Escribe al menos 4 caracteres para una búsqueda válida."
+      style="color: #dc2626; font-size: 12; margin-top: 4;">
+    </Label>
+  </StackLayout>
+
+  <PullToRefresh row="1" (refresh)="onPullRefresh($event)">
+    <ListView [items]="itemsFiltrados">
+      <ng-template let-item="item">
+        <FlexboxLayout
+          justifyContent="space-between"
+          alignItems="center"
+          style="padding: 12; border-bottom-width: 1; border-bottom-color: #e2e8f0;">
+
+          <FlexboxLayout
+            flexDirection="column"
+            (tap)="irADetalle(item)"
+            flexGrow="1"
+            style="margin-right: 8;">
+            <Label [text]="item.nombre" style="font-weight: bold; font-size: 16;"></Label>
+            <Label [text]="'Categoría: ' + item.categoria" style="color: #64748b; font-size: 13;"></Label>
+          </FlexboxLayout>
+
+          <Button
+            text="Cat."
+            (tap)="cambiarCategoria(item)"
+            style="margin-right: 6; padding: 4 10; font-size: 12;">
+          </Button>
+
+          <Button
+            text="★"
+            (doubleTap)="onGestoYAnimacion($event)"
+            (longPress)="onGestoYAnimacion($event)"
+            style="width: 40; height: 40; border-radius: 20; background-color: #e2e8f0;">
+          </Button>
+
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>
