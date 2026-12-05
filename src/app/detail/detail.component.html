@@ -1,0 +1,10 @@
+<ActionBar title="Detalle del Elemento">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="volver()"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="p-20" *ngIf="item">
+  <Label [text]="item.nombre" style="font-size: 22; font-weight: bold;"></Label>
+  <Label [text]="'Categoría: ' + item.categoria" style="font-size: 16; color: #2563eb; margin-top: 10;"></Label>
+  <Label [text]="item.descripcion" textWrap="true" style="font-size: 15; margin-top: 12;"></Label>
+  <Button text="Volver al listado" (tap)="volver()" style="margin-top: 24;"></Button>
+</StackLayout>
